@@ -2564,7 +2564,7 @@ function download(blob,name){
  tmp.download=name;tmp.href=uri;document.body.append(tmp);tmp.click();tmp.remove();setTimeout(()=>URL.revokeObjectURL(uri),30000);
 }
 if(location.protocol==="https:" && !/^(localhost|127\.|\[::1\]|0\.0\.0\.0)/.test(location.hostname)){
- const url=new URL("/",location.origin).href;
+ const url=new URL("./",location.href).href;
  const code=qrcode(0,"M");code.addData(url,"Byte");code.make();
  const n=code.getModuleCount(),size=n+8,side=Math.ceil(2000/size)*size;
  let d="";
